@@ -1,0 +1,61 @@
+#include <iostream>
+using namespace std;
+float calculateTotal(float* cappuccinoQty, float* latteQty, float* coffeeQty) {
+    float cappuccinoPrice = 200.0;
+    float lattePrice = 350.0;
+    float coffeePrice = 400.0;
+    float total = (*cappuccinoQty * cappuccinoPrice) +
+                  (*latteQty * lattePrice) +
+                  (*coffeeQty * coffeePrice);
+
+    return total;
+}
+
+int main() {
+    float capQty, latQty, cofQty;
+    float* cappuccinoQty = &capQty;
+    float* latteQty = &latQty;
+    float* coffeeQty = &cofQty;
+    cout << "Enter quantity of Cappuccino: ";
+    cin >> *cappuccinoQty;
+
+    cout << "Enter quantity of Latte: ";
+    cin >> *latteQty;
+
+    cout << "Enter quantity of Coffee: ";
+    cin >> *coffeeQty;
+    float totalPrice = calculateTotal(cappuccinoQty, latteQty, coffeeQty);
+    cout << "Total Price: " << totalPrice << endl;
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+int factorial(int n) {
+    if (n == 0)
+        return 1;
+
+    int result = 1;
+    for (int i = 1; i <= n; ++i) {
+        result *= i;
+    }
+    return result;
+}
+
+int main() {
+    int number;
+    int (*factorialPtr)(int) = factorial;
+    cout << "Enter a non-negative integer: ";
+    cin >> number;
+
+    if (number < 0) {
+        cout << "Factorial is not defined for negative numbers." << endl;
+        return 1;
+    }
+
+    int result = factorialPtr(number);
+    cout << "Factorial of " << number << " is: " << result << endl;
+
+    return 0;
+}
+
