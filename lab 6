@@ -1,0 +1,98 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+using namespace std;
+
+class node{
+	public:
+		string data;
+		node* next;
+		node* prev;
+		
+	node(string value){
+		this->data=value;
+		this->next=nullptr;
+		this->prev=nullptr;
+		}
+
+};
+
+
+class doublelinkedlist{
+	public:
+		node* head;
+		node* tail;
+		
+	doublelinkedlist(){
+		head=nullptr;
+		tail=nullptr;
+	}
+   void displaylist(){
+   	node* temp=head;
+   	if(head==nullptr){
+   		cout<<"the list is empty";
+   		return
+	   }
+   	while (temp!=nullptr){
+   		cout<<"data"<<temp->data<<":"<<endl;
+		   temp=temp->next;   		
+   		}
+   	 }
+   	 void Insertatbegining(string value){
+   	 	
+   	 	node* newnode= new node(value);
+   	 	newnode->next=head;
+   	 	
+   	 	if(head!=nullptr){
+   	 		head->prev=newnode;
+			}	
+   	 	head= newnode;
+   	 	
+   	 	if(head->next==nullptr){
+   	 		tail = newnode;
+			}
+   	 	
+   	 	}
+   	  void readFile(filename) {
+        ifstream file(filename);
+        string line, word;
+
+        if (file.is_open()) {
+            while (getline(file, line)) {
+                stringstream ss(line);
+                while (getline(ss, word, ',')) {
+                    add(word);
+                }
+            }
+            file.close();
+        } else {
+            cout << "File not found";
+        }
+    }   	 
+   	 
+    void add(data) {
+        node* newNode = new node();
+        newnode->value = data;
+
+        if (start == nullptr) {
+            start = newnode;
+            end = newnode;
+        } else {
+            end->next = newnode;
+            newnode->prev = end;
+            end = newnode;
+        }
+    }
+   	 
+   	 
+   	 
+   	 
+   	 
+   	 
+   	 
+   	 
+   	 
+   	 
+   	 
+   	};
